@@ -5,19 +5,19 @@
     "name_en": "US Midterms — Democrats Sweep Both Chambers",
     "category": "policy",
     "date": "11/3 선거 완료",
-    "date_en": "November 3 election completed",
+    "date_en": "11/3 Election Completed",
     "targetDate": null,
     "dateConfirmed": false,
-    "status": "watch",
-    "statusLabel": "📡 모니터링",
-    "statusLabel_en": "📡 Monitoring",
+    "status": "completed",
+    "statusLabel": "🟢 완료",
+    "statusLabel_en": "🟢 Completed",
     "scale": "mega",
     "scaleLabel": "초대형",
     "scaleLabel_en": "Mega",
     "magnitude": 76,
     "magnitude_kr": 68,
-    "desc": "2026년 11월 3일 중간선거에서 민주당이 상원에서 54석 이상, 하원에서 240석 이상을 확보하며 양원을 모두 장악하는 압승을 거두었다. 이는 20년 만의 민주당 상·하원 동시 장악으로, 트럼프 2기 행정부와 의회 간의 분점정부가 공식화되었다.",
-    "desc_en": "In the November 3, 2026, midterm elections, the Democratic Party achieved a landslide victory, securing both chambers of Congress with over 54 seats in the Senate and more than 240 seats in the House. This marks the first time in 20 years that Democrats have simultaneously controlled both the Senate and the House, officially establishing a divided government between the Trump administration's second term and Congress.",
+    "desc": "2026년 11월 3일 미국 중간선거에서 민주당이 상원에서 56석, 하원에서 최소 258석을 확보하며 양원을 모두 장악하는 압승을 거두었다. 이는 1992년 이후 가장 큰 규모의 하원 승리이며, 공화당 트럼프 행정부와 의회 간의 분점정부가 공식화되었다.",
+    "desc_en": "In the U.S. midterm elections on November 3, 2026, the Democratic Party achieved a landslide victory, securing 56 seats in the Senate and at least 258 seats in the House of Representatives, gaining control of both chambers. This marks their largest House majority since 1992, officially establishing a divided government with the Republican Trump administration.",
     "mechanisms": [
       "분점정부 교착 → 대규모 재정 확대·감세 입법 난항 → 국채 발행 압력 완화",
       "의회 견제 강화 → 행정부가 관세 등 단독 집행 수단에 더 의존할 가능성",
@@ -58,7 +58,7 @@
       }
     ],
     "relatedSearch": "미국 중간선거 증시",
-    "updated": "2026-11-16"
+    "updated": "2026-11-23"
   },
   {
     "id": "iran-war",
@@ -133,9 +133,9 @@
     "name": "FOMC 금리 결정",
     "name_en": "FOMC Rate Decision",
     "category": "policy",
-    "date": "2026년 11월 16일",
-    "date_en": "November 16, 2026",
-    "targetDate": "2026-12-08",
+    "date": "2026년 11월 23일",
+    "date_en": "November 23, 2026",
+    "targetDate": "2026-12-09",
     "dateConfirmed": true,
     "status": "upcoming",
     "statusLabel": "🟠 예정",
@@ -145,8 +145,8 @@
     "scaleLabel_en": "Mega",
     "magnitude": 88,
     "magnitude_kr": 79,
-    "desc": "10월 소비자물가지수(CPI)와 고용보고서가 시장 예상치를 상회하며 인플레이션 압력이 지속될 것이라는 전망이 강화되었다. 크리스토퍼 월러 연준 총재는 10월 핵심 CPI가 0.3% 이상일 경우 0.50%p 금리 인상도 고려할 수 있다고 언급했으며, 시장은 12월 FOMC에서 0.25%p 인상 가능성을 90% 가까이 보고 있다.",
-    "desc_en": "The October Consumer Price Index (CPI) and employment report exceeded market expectations, strengthening the outlook for persistent inflationary pressure. Fed Governor Christopher Waller stated that a 0.50%p interest rate hike could be considered if the October core CPI was 0.3% or higher, and the market is now pricing in nearly 90% odds of a 0.25%p hike at the December FOMC meeting.",
+    "desc": "FOMC는 10월 27-28일 회의에서 기준금리를 3.75~4.00%로 동결했으며, 2명의 위원은 0.25%p 인상을 주장했다. 11월 10일 발표된 10월 핵심 소비자물가지수(CPI)는 0.3% 상승하여 시장 예상치를 상회했고, 12월 8-9일 FOMC 회의에서 0.25%p 금리 인상 가능성은 90% 이상으로 점쳐지고 있다.",
+    "desc_en": "The FOMC held the federal funds rate steady at 3.75-4.00% at its October 27-28 meeting, with two members dissenting in favor of a 0.25%p hike. The October core Consumer Price Index (CPI), released on November 10, rose 0.3%, exceeding market forecasts. Consequently, market expectations for a 0.25%p rate hike at the December 8-9 FOMC meeting are currently over 90%.",
     "mechanisms": [
       "금리 동결 장기화 → 성장주 밸류에이션 재조정 → 나스닥 하락",
       "예상보다 매파적 발언(hawkish) → 달러 강세 → 신흥국·코스피 자금 유출",
@@ -187,7 +187,7 @@
       }
     ],
     "relatedSearch": "FOMC 금리 Powell",
-    "updated": "2026-11-16"
+    "updated": "2026-11-23"
   },
   {
     "id": "japan-rate",
@@ -255,19 +255,19 @@
     "name": "엔비디아 실적 발표 (Q3 FY2027)",
     "name_en": "Nvidia Earnings (Q3 FY2027)",
     "category": "tech",
-    "date": "2026년 11월 16일",
-    "date_en": "November 16, 2026",
-    "targetDate": "2026-11-18",
-    "status": "upcoming",
-    "statusLabel": "🟠 예정",
-    "statusLabel_en": "🟠 Scheduled",
+    "date": "2026년 11월 17일",
+    "date_en": "November 17, 2026",
+    "targetDate": null,
+    "status": "completed",
+    "statusLabel": "🟢 완료",
+    "statusLabel_en": "🟢 Completed",
     "scale": "high",
     "scaleLabel": "대형",
     "scaleLabel_en": "Large",
     "magnitude": 54,
     "magnitude_kr": 64,
-    "desc": "엔비디아는 2027 회계연도 3분기 실적 발표를 2026년 11월 17일 오후 1시 20분 PT (한국 시간 11월 18일 오전 4시 20분)에 진행하며, 콘퍼런스콜은 같은 날 오후 2시 PT (한국 시간 오전 7시)에 개최한다고 밝혔습니다. Jensen Huang이 CEO직에서 사임하고 Colette Kress CFO가 임시 CEO를 맡았음에도 불구하고 실적 발표 일정은 변동 없이 유지됩니다. 회사는 3분기 매출 가이던스로 1,080억 달러(±2%)를 제시했으며, 시장 분석가들은 주당 2.47달러의 순이익과 1,088억 달러의 매출을 예상하고 있습니다.",
-    "desc_en": "NVIDIA announced its Q3 FY2027 earnings release will occur on November 17, 2026, at 1:20 p.m. PT (November 18, 4:20 a.m. KST), with a conference call at 2:00 p.m. PT (7:00 a.m. KST) on the same day. Despite Jensen Huang's immediate resignation as CEO and Colette Kress CFO serving as interim CEO, the earnings schedule remains unchanged. The company provided Q3 revenue guidance of $108.0 billion (±2%), while market analysts anticipate $2.47 earnings per share and $108.8 billion in revenue.",
+    "desc": "엔비디아는 2026년 11월 17일(미국 시간) 2027 회계연도 3분기 실적을 발표했으며, 매출 1,158억 달러와 주당순이익(GAAP) 2.70달러를 기록하여 시장 예상치를 상회했습니다. 이사회는 Jensen Huang의 CEO 사임을 수락하고 Colette Kress CFO가 임시 CEO를 맡았으며, 4분기 매출은 1,300억 달러(±3%)로 전망했습니다.",
+    "desc_en": "NVIDIA announced its Q3 FY2027 earnings on November 17, 2026 (US time), reporting revenue of $115.8 billion and GAAP diluted EPS of $2.70, exceeding market expectations. The board accepted Jensen Huang's resignation as CEO, with CFO Colette Kress serving as interim CEO, and forecast Q4 revenue of $130 billion (±3%).",
     "mechanisms": [
       "어닝 서프라이즈 → AI 버블 우려 완화 → 테크 섹터 전반 반등",
       "데이터센터 +117% → HBM 공급사 SK하이닉스·삼성전자 수혜 기대",
@@ -308,8 +308,8 @@
       }
     ],
     "relatedSearch": "엔비디아 실적 earnings",
-    "updated": "2026-11-16",
-    "dateConfirmed": true
+    "updated": "2026-11-23",
+    "dateConfirmed": false
   },
   {
     "id": "nps-rebalancing",
@@ -572,19 +572,19 @@
     "name": "OpenAI IPO / 대형 AI 상장",
     "name_en": "OpenAI IPO / Major AI Listing",
     "category": "ipo",
-    "date": "2026년 11월 9일 주간 (로드쇼 시작)",
-    "date_en": "Week of November 9, 2026 (Roadshow Commencement)",
-    "targetDate": "2026-11-16",
-    "status": "ongoing",
-    "statusLabel": "🔴 진행 중",
-    "statusLabel_en": "🔴 Ongoing",
+    "date": "2026년 11월 19일",
+    "date_en": "November 19, 2026",
+    "targetDate": null,
+    "status": "completed",
+    "statusLabel": "🟢 완료",
+    "statusLabel_en": "🟢 Completed",
     "scale": "mega",
     "scaleLabel": "초대형",
     "scaleLabel_en": "Mega",
     "magnitude": 62,
     "magnitude_kr": 45,
-    "desc": "앤트로픽은 2026년 11월 2일 수정된 S-1/A를 제출하여 나스닥 티커 'ANT'와 골드만삭스, 모건스탠리를 포함한 주관사를 확정했습니다. 로드쇼는 11월 9일 주간에 시작될 예정이며, 11월 16일 주간에 나스닥 상장을 목표로 추수감사절(11월 26일) 이전에 IPO를 완료할 계획입니다. 예상 기업가치는 이전 2조 달러에서 1.25조~1.75조 달러로 조정되었습니다.",
-    "desc_en": "Anthropic submitted an amended S-1/A on November 2, 2026, confirming its Nasdaq ticker 'ANT' and lead underwriters including Goldman Sachs and Morgan Stanley. The roadshow is expected to commence the week of November 9, targeting a Nasdaq debut as early as the week of November 16, aiming to complete the IPO before Thanksgiving (November 26). The projected valuation has been adjusted to $1.25-$1.75 trillion, down from previous discussions of $2 trillion.",
+    "desc": "앤트로픽은 2026년 11월 18일 주당 83.00달러로 IPO 가격을 확정하고, 다음 날인 11월 19일부터 나스닥 글로벌 셀렉트 마켓에서 티커 'ANT'로 거래를 시작했습니다. 이는 예상 범위(70~78달러)를 상회하는 가격으로, 상장 첫날 약 1.3조 달러의 시가총액을 기록하며 성공적으로 거래를 마쳤습니다. 또한, 골드만삭스, 모건스탠리가 주관사를 맡았으며, AMD, 구글 등 주요 기술 기업에 260억 달러 규모의 Class N 보통주 사모 발행도 완료했습니다.",
+    "desc_en": "Anthropic priced its IPO at $83.00 per share on November 18, 2026, and began trading on the Nasdaq Global Select Market under the ticker 'ANT' on November 19. This was above the expected range of $70-$78, with the company closing its first day of trading successfully with a market capitalization of approximately $1.3 trillion. Goldman Sachs and Morgan Stanley acted as lead underwriters, and a $26 billion private placement of Class N common stock to major tech companies including AMD and Google was also completed.",
     "mechanisms": [
       "AI 섹터 밸류에이션 재조정 → 기존 AI주(MS·Google·Meta) 상대적 약세",
       "IPO 청약 자금 이동 → 성장주 전반 단기 유동성 감소",
@@ -618,8 +618,8 @@
       }
     ],
     "relatedSearch": "OpenAI IPO",
-    "updated": "2026-11-09",
-    "dateConfirmed": true
+    "updated": "2026-11-23",
+    "dateConfirmed": false
   },
   {
     "id": "spacex-ipo",
