@@ -35,22 +35,29 @@
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="DDU Market News" />
   <meta name="twitter:description" content="주식 급락 원인을 실시간으로 분석합니다" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0f1117;
-      --surface: #1a1d27;
-      --surface2: #22263a;
-      --border: #2e3350;
-      --accent: #ef4444;
-      --accent2: #f97316;
-      --green: #22c55e;
-      --text: #e2e8f0;
-      --muted: #94a3b8;
-      --tag-bg: #1e2035;
+      /* ultraviolet board — 네온이 켜진 어두운 방 */
+      --bg: #0a0618;
+      --surface: #140c2b;
+      --surface2: #1e1240;
+      --border: #2e1d5c;
+      --accent: #ff2e88;   /* 네온 마젠타: 위험·주요 액션 */
+      --accent2: #ffb020;  /* 앰버: 중위험 */
+      --cyan: #22e0ff;     /* 네온 시안: 한국 지표·보조 */
+      --green: #3bf5a0;    /* 상승 */
+      --text: #ede7ff;
+      --muted: #a396d6;
+      --tag-bg: #1e1240;
+      --glow-hi: 0 0 0 1px rgba(255,46,136,.5), 0 0 22px -6px rgba(255,46,136,.65);
+      --glow-med: 0 0 0 1px rgba(255,176,32,.42);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
-      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-family: 'IBM Plex Sans KR', system-ui, sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -139,7 +146,7 @@
     .fc-box { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.78rem; }
     .fc-verdict { font-weight: 700; }
     .fc-score { color: var(--muted); }
-    .fc-reason { color: #cbd5e1; flex: 1; min-width: 150px; }
+    .fc-reason { color: #d6ccf5; flex: 1; min-width: 150px; }
     .refresh-btn:hover { opacity: 0.85; }
     .refresh-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
@@ -378,7 +385,7 @@
       line-height: 1.45;
       background: rgba(255,255,255,0.04);
       border-left: 3px solid rgba(249,115,22,0.5);
-      color: #cbd5e1;
+      color: #d6ccf5;
     }
     .impact-summary .impact-icon { margin-right: 4px; }
     .news-card.high-impact .impact-summary { border-left-color: rgba(239,68,68,0.6); }
@@ -650,7 +657,7 @@
     .premium-price {
       text-align: center;
       font-size: 0.7rem;
-      color: #a78bfa;
+      color: #c99bff;
       margin-top: 6px;
     }
 
@@ -706,10 +713,10 @@
       left: 0; top: 0; bottom: 0;
       width: 4px;
     }
-    .event-card.mega::before { background: linear-gradient(180deg, #f97316, #ef4444); }
+    .event-card.mega::before { background: linear-gradient(180deg, #ffb020, #ff2e88); }
     .event-card.high::before { background: var(--accent); }
     .event-card.medium::before { background: var(--accent2); }
-    .event-card.low::before { background: #6366f1; }
+    .event-card.low::before { background: #22e0ff; }
 
     .event-header {
       display: flex;
@@ -741,7 +748,7 @@
       font-size: 0.7rem;
       font-weight: 700;
     }
-    .event-scale.mega { background: rgba(249,115,22,0.2); color: #fb923c; border: 1px solid rgba(249,115,22,0.4); }
+    .event-scale.mega { background: rgba(249,115,22,0.2); color: #ffb020; border: 1px solid rgba(249,115,22,0.4); }
     .event-scale.high { background: rgba(239,68,68,0.15); color: #fca5a5; border: 1px solid rgba(239,68,68,0.3); }
     .event-scale.medium { background: rgba(249,115,22,0.12); color: #fdba74; border: 1px solid rgba(249,115,22,0.3); }
     .event-scale.low { background: rgba(99,102,241,0.15); color: #a5b4fc; border: 1px solid rgba(99,102,241,0.3); }
@@ -839,14 +846,14 @@
     .magnitude-fill {
       height: 100%;
       border-radius: 3px;
-      background: linear-gradient(90deg, #f97316, #ef4444);
+      background: linear-gradient(90deg, #ffb020, #ff2e88);
       transition: width 0.5s ease;
     }
     .magnitude-fill.kr {
       background: linear-gradient(90deg, #10b981, #06b6d4);
     }
     .magnitude-val { font-size: 0.7rem; color: var(--accent); font-weight: 700; min-width: 28px; text-align: right; }
-    .magnitude-val.kr { color: #34d399; }
+    .magnitude-val.kr { color: #3bf5a0; }
 
     .event-filter-bar {
       display: flex;
@@ -870,7 +877,7 @@
 
     /* KATARINA */
     .katarina-btn {
-      background: linear-gradient(135deg, #6366f1, #a855f7);
+      background: linear-gradient(135deg, #22e0ff, #a855f7);
       color: white;
       border: none;
       border-radius: 8px;
@@ -954,7 +961,7 @@
       outline: none;
       transition: border-color 0.2s;
     }
-    .katarina-input:focus { border-color: #6366f1; }
+    .katarina-input:focus { border-color: #22e0ff; }
     .katarina-search-icon {
       position: absolute;
       left: 38px;
@@ -1083,6 +1090,72 @@
     .tab-btn[data-i18n="coin_reg"]::before, .filter-btn[data-i18n="coin_reg"]::before { content: ''; width: 18px; height: 18px; flex: 0 0 18px; background: url('/icons/ban.png') center/contain no-repeat; }
     .tab-btn[data-i18n="coin_etf"]::before, .filter-btn[data-i18n="coin_etf"]::before { content: ''; width: 18px; height: 18px; flex: 0 0 18px; background: url('/icons/bank-white.png') center/contain no-repeat; }
     .tab-btn[data-i18n="coin_defi"]::before, .filter-btn[data-i18n="coin_defi"]::before { content: ''; width: 18px; height: 18px; flex: 0 0 18px; background: url('/icons/gears.png') center/contain no-repeat; }
+
+    /* ── 네온 레이어 ───────────────────────────────── */
+
+    /* 숫자는 자릿수 정렬이 실제로 필요한 곳에만 모노 */
+    .ticker-val, .ticker-chg, .stat-value, .magnitude-val, .katarina-count {
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-feature-settings: 'tnum' 1;
+    }
+
+    /* 과감함은 여기 한 곳: 티커를 진짜 네온관처럼 */
+    .ticker-bar {
+      background: linear-gradient(180deg, #120828, #0a0618);
+      border-top: 1px solid rgba(255,46,136,.28);
+      border-bottom: 1px solid rgba(34,224,255,.22);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.06),
+                  0 10px 30px -18px rgba(255,46,136,.7),
+                  0 -8px 24px -18px rgba(34,224,255,.5);
+    }
+    .ticker-val { color: #fff; text-shadow: 0 0 10px rgba(255,255,255,.35); }
+    .ticker-chg.up   { color: var(--green); text-shadow: 0 0 10px rgba(59,245,160,.55); }
+    .ticker-chg.down { color: var(--accent); text-shadow: 0 0 10px rgba(255,46,136,.55); }
+
+    /* 글로우가 위험도를 나른다 — 균일한 회색 그림자 대신 */
+    .news-card, .event-card, .stat-card, .sidebar-card { box-shadow: none; }
+    .news-card.high-impact  { border-left-color: var(--accent);  box-shadow: var(--glow-hi); }
+    .news-card.medium-impact{ border-left-color: var(--accent2); box-shadow: var(--glow-med); }
+    .news-card:hover { border-color: rgba(255,46,136,.55); transform: none; }
+    .event-card.mega::before { background: linear-gradient(180deg, var(--accent), var(--cyan)); }
+    .event-card.mega { box-shadow: var(--glow-hi); }
+    .event-card.high::before { background: var(--accent); }
+    .event-card.medium::before { background: var(--accent2); }
+    .event-card.low::before { background: var(--cyan); }
+
+    /* 대문자 라벨 걷어내기 */
+    .sidebar-title, .card-source, .mechanism-title, .katarina-section-title,
+    .ev-section-title, .stat-label, .source-name
+      { text-transform: none; letter-spacing: 0; }
+    .sidebar-title { color: var(--text); }
+    .card-source { color: var(--accent); }
+
+    /* 칩·탭 */
+    .filter-btn { background: transparent; border-color: var(--border); }
+    .filter-btn:hover { border-color: rgba(255,46,136,.5); color: var(--text); }
+    .filter-btn.active {
+      background: rgba(255,46,136,.14); border-color: var(--accent);
+      color: #fff; box-shadow: 0 0 18px -8px var(--accent);
+    }
+    .tab-btn.active { color: #fff; border-bottom-color: var(--accent); }
+    .tab-btn.active::after { content: none; }
+
+    /* 충격지수: 글로벌=마젠타 / 한국=시안 */
+    .magnitude-fill { background: linear-gradient(90deg, #ff2e88, #ff6ab0); box-shadow: 0 0 12px -3px rgba(255,46,136,.8); }
+    .magnitude-fill.kr { background: linear-gradient(90deg, #22e0ff, #6af0ff); box-shadow: 0 0 12px -3px rgba(34,224,255,.8); }
+    .magnitude-val { color: var(--accent); }
+    .magnitude-val.kr { color: var(--cyan); }
+
+    .search-bar input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255,46,136,.16); }
+
+    /* 접근성: 키보드 포커스와 모션 설정 존중 */
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--cyan); outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-inner { animation: none; }
+      * { transition-duration: .01ms !important; }
+    }
   </style>
 </head>
 <body>
@@ -1105,8 +1178,8 @@
 <!-- Ticker -->
 <div class="ticker-bar">
   <div class="ticker-inner" id="tickerInner">
-    <span class="ticker-item" title="미국 기준금리 (Fed Funds Rate)"><span class="ticker-name" style="color:#60a5fa">🏦 Fed</span> <span class="ticker-val" style="color:#60a5fa" id="t-fed">3.75%</span></span>
-    <span class="ticker-item" title="한국 기준금리 (BOK Base Rate)"><span class="ticker-name" style="color:#34d399">🏦 BOK</span> <span class="ticker-val" style="color:#34d399" id="t-bok">2.75%</span></span>
+    <span class="ticker-item" title="미국 기준금리 (Fed Funds Rate)"><span class="ticker-name" style="color:#22e0ff">🏦 Fed</span> <span class="ticker-val" style="color:#22e0ff" id="t-fed">3.75%</span></span>
+    <span class="ticker-item" title="한국 기준금리 (BOK Base Rate)"><span class="ticker-name" style="color:#3bf5a0">🏦 BOK</span> <span class="ticker-val" style="color:#3bf5a0" id="t-bok">2.75%</span></span>
     <span class="ticker-item"><span class="ticker-name">KOSPI</span> <span class="ticker-val" id="t-kospi">—</span> <span class="ticker-chg" id="t-kospi-chg">—</span></span>
     <span class="ticker-item"><span class="ticker-name">KOSDAQ</span> <span class="ticker-val" id="t-kosdaq">—</span> <span class="ticker-chg" id="t-kosdaq-chg">—</span></span>
     <span class="ticker-item"><span class="ticker-name">S&amp;P500</span> <span class="ticker-val" id="t-sp500">—</span> <span class="ticker-chg" id="t-sp500-chg">—</span></span>
@@ -1117,8 +1190,8 @@
     <span class="ticker-item"><span class="ticker-name" style="color:#ffd700">Gold</span> <span class="ticker-val" id="t-gold">—</span> <span class="ticker-chg" id="t-gold-chg">—</span></span>
     <span class="ticker-item"><span class="ticker-name" style="color:#c0c0c0">Silver</span> <span class="ticker-val" id="t-silver">—</span> <span class="ticker-chg" id="t-silver-chg">—</span></span>
     <!-- duplicated for seamless loop -->
-    <span class="ticker-item" title="미국 기준금리 (Fed Funds Rate)"><span class="ticker-name" style="color:#60a5fa">🏦 Fed</span> <span class="ticker-val" style="color:#60a5fa" id="t-fed2">3.75%</span></span>
-    <span class="ticker-item" title="한국 기준금리 (BOK Base Rate)"><span class="ticker-name" style="color:#34d399">🏦 BOK</span> <span class="ticker-val" style="color:#34d399" id="t-bok2">2.75%</span></span>
+    <span class="ticker-item" title="미국 기준금리 (Fed Funds Rate)"><span class="ticker-name" style="color:#22e0ff">🏦 Fed</span> <span class="ticker-val" style="color:#22e0ff" id="t-fed2">3.75%</span></span>
+    <span class="ticker-item" title="한국 기준금리 (BOK Base Rate)"><span class="ticker-name" style="color:#3bf5a0">🏦 BOK</span> <span class="ticker-val" style="color:#3bf5a0" id="t-bok2">2.75%</span></span>
     <span class="ticker-item"><span class="ticker-name">KOSPI</span> <span class="ticker-val" id="t-kospi2">—</span></span>
     <span class="ticker-item"><span class="ticker-name">KOSDAQ</span> <span class="ticker-val" id="t-kosdaq2">—</span></span>
     <span class="ticker-item"><span class="ticker-name">S&amp;P500</span> <span class="ticker-val" id="t-sp5002">—</span></span>
@@ -1305,35 +1378,35 @@
 
     <!-- SpaceX IPO 카운트다운 -->
     <div id="spacexCountdown" style="display:none;background:linear-gradient(135deg,rgba(15,17,23,0.95),rgba(30,35,50,0.95));border:1px solid rgba(99,102,241,0.4);border-radius:14px;padding:16px 20px;margin-bottom:16px;position:relative;overflow:hidden;">
-      <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#6366f1,#a78bfa,#38bdf8);"></div>
+      <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#22e0ff,#c99bff,#22e0ff);"></div>
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;">
         <span style="font-size:1.3rem">🚀</span>
         <div>
-          <div style="font-weight:700;font-size:0.95rem;color:#e2e8f0" id="cdTitle">SpaceX IPO</div>
-          <div style="font-size:0.72rem;color:#94a3b8" id="cdSub">2026.06.12 (금) · 한국시간 오후 10:30</div>
+          <div style="font-weight:700;font-size:0.95rem;color:#ede7ff" id="cdTitle">SpaceX IPO</div>
+          <div style="font-size:0.72rem;color:#a396d6" id="cdSub">2026.06.12 (금) · 한국시간 오후 10:30</div>
         </div>
-        <span style="margin-left:auto;font-size:0.68rem;background:rgba(99,102,241,0.2);color:#a78bfa;padding:2px 8px;border-radius:20px;border:1px solid rgba(99,102,241,0.3)" id="cdBadge">확정</span>
+        <span style="margin-left:auto;font-size:0.68rem;background:rgba(99,102,241,0.2);color:#c99bff;padding:2px 8px;border-radius:20px;border:1px solid rgba(99,102,241,0.3)" id="cdBadge">확정</span>
         <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;margin-left:4px">
-          <span style="font-size:0.8rem;font-weight:800;color:#38bdf8;letter-spacing:0.05em">$SPCX</span>
-          <span style="font-size:0.72rem;color:#94a3b8">공모가 <span style="color:#34d399;font-weight:700">$135</span></span>
+          <span style="font-size:0.8rem;font-weight:800;color:#22e0ff;letter-spacing:0.05em">$SPCX</span>
+          <span style="font-size:0.72rem;color:#a396d6">공모가 <span style="color:#3bf5a0;font-weight:700">$135</span></span>
         </div>
       </div>
       <div style="display:flex;gap:10px;justify-content:center" id="cdBoxes">
         <div style="text-align:center;background:rgba(99,102,241,0.15);border-radius:10px;padding:10px 14px;min-width:60px">
-          <div style="font-size:1.8rem;font-weight:800;color:#a78bfa;line-height:1" id="cdDays">--</div>
-          <div style="font-size:0.65rem;color:#94a3b8;margin-top:3px" data-i18n="cd_days">일</div>
+          <div style="font-size:1.8rem;font-weight:800;color:#c99bff;line-height:1" id="cdDays">--</div>
+          <div style="font-size:0.65rem;color:#a396d6;margin-top:3px" data-i18n="cd_days">일</div>
         </div>
         <div style="text-align:center;background:rgba(99,102,241,0.15);border-radius:10px;padding:10px 14px;min-width:60px">
-          <div style="font-size:1.8rem;font-weight:800;color:#a78bfa;line-height:1" id="cdHours">--</div>
-          <div style="font-size:0.65rem;color:#94a3b8;margin-top:3px" data-i18n="cd_hours">시간</div>
+          <div style="font-size:1.8rem;font-weight:800;color:#c99bff;line-height:1" id="cdHours">--</div>
+          <div style="font-size:0.65rem;color:#a396d6;margin-top:3px" data-i18n="cd_hours">시간</div>
         </div>
         <div style="text-align:center;background:rgba(99,102,241,0.15);border-radius:10px;padding:10px 14px;min-width:60px">
-          <div style="font-size:1.8rem;font-weight:800;color:#a78bfa;line-height:1" id="cdMins">--</div>
-          <div style="font-size:0.65rem;color:#94a3b8;margin-top:3px" data-i18n="cd_mins">분</div>
+          <div style="font-size:1.8rem;font-weight:800;color:#c99bff;line-height:1" id="cdMins">--</div>
+          <div style="font-size:0.65rem;color:#a396d6;margin-top:3px" data-i18n="cd_mins">분</div>
         </div>
         <div style="text-align:center;background:rgba(99,102,241,0.15);border-radius:10px;padding:10px 14px;min-width:60px">
-          <div style="font-size:1.8rem;font-weight:800;color:#a78bfa;line-height:1" id="cdSecs">--</div>
-          <div style="font-size:0.65rem;color:#94a3b8;margin-top:3px" data-i18n="cd_secs">초</div>
+          <div style="font-size:1.8rem;font-weight:800;color:#c99bff;line-height:1" id="cdSecs">--</div>
+          <div style="font-size:0.65rem;color:#a396d6;margin-top:3px" data-i18n="cd_secs">초</div>
         </div>
       </div>
     </div>
@@ -1463,7 +1536,7 @@
   text-align: center;
 ">
   <p id="footerDisclaimer" style="font-size:0.78rem; color: var(--muted); line-height: 2; max-width: 700px; margin: 0 auto;"></p>
-  <p id="footerLinks" style="font-size:0.72rem; color: #4a5568; margin-top: 12px;"></p>
+  <p id="footerLinks" style="font-size:0.72rem; color: #6b5ca5; margin-top: 12px;"></p>
 </footer>
 
 <script src="/app.js?v=1"></script>

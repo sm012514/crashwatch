@@ -155,20 +155,20 @@ function applyLang() {
        This site is a <strong style="color:var(--text)">news aggregation and reference service only</strong> — it does <u>not</u> provide investment advice, stock recommendations, or trading signals.<br>
        AI-generated analysis (risk scores, market factor summaries) is for informational purposes only and may not be accurate.<br>
        All investment decisions and any resulting gains or losses are the sole responsibility of the investor. Principal loss may occur.<br>
-       <span style="color:#475569">This service is not registered as a financial investment advisory business.</span>`
+       <span style="color:#6b5ca5">This service is not registered as a financial investment advisory business.</span>`
     : `⚠️ <strong style="color:var(--text)">투자 유의사항</strong><br>
        본 사이트는 <strong style="color:var(--text)">뉴스 수집·참고 정보 제공 서비스</strong>로, 투자 권유·종목 추천·매매 신호를 제공하지 않습니다.<br>
        AI 분석(위험도 점수, 시장 요인 요약 등)은 참고용이며 정확성을 보장하지 않습니다.<br>
        투자의 최종 판단과 손익에 대한 책임은 전적으로 투자자 본인에게 있습니다. 금융투자상품은 원금 손실이 발생할 수 있습니다.<br>
-       <span style="color:#475569">본 서비스는 자본시장법상 투자자문업·투자일임업 등록 사업자가 아닙니다.</span>`;
+       <span style="color:#6b5ca5">본 서비스는 자본시장법상 투자자문업·투자일임업 등록 사업자가 아닙니다.</span>`;
 
   const fl = document.getElementById('footerLinks');
   if (fl) fl.innerHTML = `© 2025 DDU Market News &nbsp;·&nbsp;
-    <a href="/about.html" style="color:#4a5568;text-decoration:none">${t('footer_about')}</a>
+    <a href="/about.html" style="color:#6b5ca5;text-decoration:none">${t('footer_about')}</a>
     &nbsp;·&nbsp;
-    <a href="/privacy.html" style="color:#4a5568;text-decoration:none">${t('footer_privacy')}</a>
+    <a href="/privacy.html" style="color:#6b5ca5;text-decoration:none">${t('footer_privacy')}</a>
     &nbsp;·&nbsp;
-    ${t('footer_ad')}: <a href="mailto:sm012514@gmail.com" style="color:#4a5568;text-decoration:none">sm012514@gmail.com</a>`;
+    ${t('footer_ad')}: <a href="mailto:sm012514@gmail.com" style="color:#6b5ca5;text-decoration:none">sm012514@gmail.com</a>`;
 }
 
 function toggleLang() {
@@ -476,10 +476,10 @@ function renderPinned() {
     if (!topEn.length && !topKr.length) { section.style.display = 'none'; return; }
     html = '';
     if (topEn.length) html += `
-      <div style="font-size:0.75rem;color:#60a5fa;font-weight:600;margin-bottom:6px">🌐 ${isEn ? 'Global' : '글로벌'}</div>
+      <div style="font-size:0.75rem;color:#22e0ff;font-weight:600;margin-bottom:6px">🌐 ${isEn ? 'Global' : '글로벌'}</div>
       ${makePinnedCards(topEn)}`;
     if (topKr.length) html += `
-      <div style="font-size:0.75rem;color:#34d399;font-weight:600;margin:12px 0 6px">🇰🇷 ${isEn ? 'Korean' : '국내'}</div>
+      <div style="font-size:0.75rem;color:#3bf5a0;font-weight:600;margin:12px 0 6px">🇰🇷 ${isEn ? 'Korean' : '국내'}</div>
       ${makePinnedCards(topKr)}`;
   }
 
@@ -636,18 +636,18 @@ async function runEventUpdate(eventId, name, desc) {
     });
     const d = await res.json();
     if (d.error) throw new Error(d.error);
-    const statusColors = { imminent: '#ef4444', ongoing: '#f97316', scheduled: '#3b82f6', completed: '#22c55e' };
+    const statusColors = { imminent: '#ff2e88', ongoing: '#ffb020', scheduled: '#22e0ff', completed: '#22c55e' };
     const statusLabels = isEn
       ? { imminent: '🔴 Imminent', ongoing: '🟠 Ongoing', scheduled: '🔵 Scheduled', completed: '🟢 Completed' }
       : { imminent: '🔴 임박', ongoing: '🟠 진행 중', scheduled: '🔵 예정', completed: '🟢 완료' };
-    resultEl.innerHTML = `<div style="background:#0f172a;border:1px solid #334155;border-radius:8px;padding:12px;margin-top:8px;font-size:0.82rem">
+    resultEl.innerHTML = `<div style="background:#140c2b;border:1px solid #2e1d5c;border-radius:8px;padding:12px;margin-top:8px;font-size:0.82rem">
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
-        <span style="color:#60a5fa;font-weight:700">🌐 ${isEn ? 'Live Update' : '실시간 업데이트'}</span>
-        ${d.status ? `<span style="color:${statusColors[d.status]||'#94a3b8'}">${statusLabels[d.status]||d.status}</span>` : ''}
+        <span style="color:#22e0ff;font-weight:700">🌐 ${isEn ? 'Live Update' : '실시간 업데이트'}</span>
+        ${d.status ? `<span style="color:${statusColors[d.status]||'#a396d6'}">${statusLabels[d.status]||d.status}</span>` : ''}
         ${d.date ? `<span style="color:#fbbf24">📅 ${d.date}</span>` : ''}
       </div>
-      ${d.summary ? `<p style="color:#cbd5e1;margin:0 0 6px">${d.summary}</p>` : ''}
-      ${d.source ? `<span style="color:#475569;font-size:0.75rem">출처: ${d.source}</span>` : ''}
+      ${d.summary ? `<p style="color:#d6ccf5;margin:0 0 6px">${d.summary}</p>` : ''}
+      ${d.source ? `<span style="color:#6b5ca5;font-size:0.75rem">출처: ${d.source}</span>` : ''}
     </div>`;
   } catch(e) {
     resultEl.innerHTML = `<span style="color:var(--muted);font-size:0.78rem">${isEn ? 'Update failed' : '업데이트 실패'}: ${e.message}</span>`;
@@ -670,9 +670,9 @@ async function runFactCheck(cardId, title, description) {
       signal: AbortSignal.timeout(15000),
     });
     const d = await res.json();
-    const verdictColor = d.verdict === '신뢰' || d.verdict === 'Reliable' ? '#4ade80'
-      : d.verdict === '주의' || d.verdict === 'Caution' ? '#fb923c' : '#94a3b8';
-    const scoreBar = `<div style="background:#1e293b;border-radius:4px;height:4px;margin:4px 0;overflow:hidden"><div style="background:${verdictColor};height:100%;width:${d.score||50}%;transition:width 0.5s"></div></div>`;
+    const verdictColor = d.verdict === '신뢰' || d.verdict === 'Reliable' ? '#3bf5a0'
+      : d.verdict === '주의' || d.verdict === 'Caution' ? '#ffb020' : '#a396d6';
+    const scoreBar = `<div style="background:#1e1240;border-radius:4px;height:4px;margin:4px 0;overflow:hidden"><div style="background:${verdictColor};height:100%;width:${d.score||50}%;transition:width 0.5s"></div></div>`;
     resultEl.innerHTML = `<div class="fc-box">
       <span class="fc-verdict" style="color:${verdictColor}">● ${d.verdict||'?'}</span>
       <span class="fc-score">${d.score||'?'}/100</span>
@@ -2062,7 +2062,7 @@ function kataSearch() {
 function highlight(text, q) {
   if (!q) return text;
   const re = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
-  return text.replace(re, '<mark style="background:rgba(99,102,241,0.3);color:#c7d2fe;border-radius:2px;padding:0 2px">$1</mark>');
+  return text.replace(re, '<mark style="background:rgba(99,102,241,0.3);color:#d6ccf5;border-radius:2px;padding:0 2px">$1</mark>');
 }
 
 // ─── INIT ─────────────────────────────────────────────────────────────────────
@@ -2111,7 +2111,7 @@ function updateCountdown() {
       document.getElementById('cdSecs').textContent = '!';
       document.getElementById('cdSub').textContent = isEn ? 'SpaceX is trading now · NASDAQ' : '지금 NASDAQ에서 거래 중';
       document.getElementById('cdBadge').style.background = 'rgba(52,211,153,0.2)';
-      document.getElementById('cdBadge').style.color = '#34d399';
+      document.getElementById('cdBadge').style.color = '#3bf5a0';
       document.getElementById('cdBadge').style.borderColor = 'rgba(52,211,153,0.4)';
       document.getElementById('cdBadge').textContent = isEn ? 'LIVE' : '거래중';
     } else {
