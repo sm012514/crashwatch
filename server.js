@@ -167,8 +167,8 @@ async function aiFilterIrrelevant(sources) {
   return sources;
 }
 
-app.get('/api/news', async (req, res) => {
-  const data = await withCache('news', 3 * 60 * 1000, async () => {
+function getNewsCached() {
+  return withCache('news', 3 * 60 * 1000, async () => {
     const results = await Promise.allSettled(SOURCES.map(s =>
       fetchFeed(s).then(items => ({ name: s.name, items, ok: true }))
                  .catch(() => ({ name: s.name, items: [], ok: false }))
@@ -177,7 +177,10 @@ app.get('/api/news', async (req, res) => {
     await aiFilterIrrelevant(sources);
     return { sources };
   });
-  res.json(data);
+}
+
+app.get('/api/news', async (req, res) => {
+  res.json(await getNewsCached());
 });
 
 const COIN_SOURCES = [
@@ -351,23 +354,51 @@ app.post('/api/event-refresh', async (req, res) => {
 응답 형식 (JSON만, 마크다운 없이):
 {"changed":true,"desc":"한국어 2~3문장","desc_en":"English 2-3 sentences","date":"날짜 표기","date_en":"date label","status":"ongoing|upcoming|watch|completed","targetDate":"YYYY-MM-DD 또는 null"}`;
 
-  try {
+  // 구글 검색 그라운딩으로 1차 시도, 실패(특히 429 할당량 초과) 시
+  // 사이트가 이미 수집한 뉴스를 근거로 재시도한다 — 검색 없이도 봇이 멈추지 않게.
+  async function callGemini(useSearch, extraContext) {
+    const body = {
+      contents: [{ parts: [{ text: extraContext ? prompt + extraContext : prompt }] }],
+    };
+    if (useSearch) body.tools = [{ google_search: {} }];
     const r = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          tools: [{ google_search: {} }],
-        }),
+        body: JSON.stringify(body),
         signal: AbortSignal.timeout(60000),
       }
     );
     const data = await r.json();
     const cand = data?.candidates?.[0];
     const text = (cand?.content?.parts || []).map(p => p.text).filter(Boolean).join('');
-    const json = text.match(/\{[\s\S]*\}/)?.[0];
+    return { r, data, cand, text, json: text.match(/\{[\s\S]*\}/)?.[0] };
+  }
+
+  async function newsContextFor(ev) {
+    try {
+      const news = await getNewsCached();
+      const terms = (ev.relatedSearch || ev.name).toLowerCase().split(/\s+/).filter(t => t.length > 1);
+      const hits = [];
+      for (const src of news.sources || []) {
+        for (const it of src.items || []) {
+          if (it.aiOff) continue;
+          const t = ((it.title || '') + ' ' + (it.description || '')).toLowerCase();
+          if (terms.some(k => t.includes(k))) hits.push(`- ${it.title} (${it.sourceName})`);
+        }
+      }
+      if (!hits.length) return null;
+      return `\n\n[검색 도구를 쓸 수 없으니 아래 수집 기사 제목만 근거로 삼아라. 여기에 없는 사실은 쓰지 말고, 새 사실이 없으면 changed=false로 답하라.]\n${hits.slice(0, 25).join('\n')}`;
+    } catch { return null; }
+  }
+
+  try {
+    let { r, data, cand, text, json } = await callGemini(true);
+    if (!json) {
+      const ctx = await newsContextFor(event);
+      if (ctx) ({ r, data, cand, text, json } = await callGemini(false, ctx));
+    }
     if (!json) {
       return res.status(502).json({
         error: 'parse failed',

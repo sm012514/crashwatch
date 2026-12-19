@@ -1,5 +1,61 @@
 [
   {
+    "id": "nvidia-governance",
+    "name": "엔비디아 CEO 리스크 · 당국 조사",
+    "name_en": "Nvidia CEO Turmoil & Regulatory Probe",
+    "category": "tech",
+    "date": "11/12 사임 → 11/23 복귀 · 조사 진행 중",
+    "date_en": "Resigned Nov 12 → reinstated Nov 23 · probe ongoing",
+    "targetDate": null,
+    "dateConfirmed": false,
+    "status": "ongoing",
+    "statusLabel": "🔴 진행 중",
+    "statusLabel_en": "🔴 Ongoing",
+    "scale": "high",
+    "scaleLabel": "대형",
+    "scaleLabel_en": "Large",
+    "magnitude": 72,
+    "magnitude_kr": 66,
+    "desc": "젠슨 황 CEO가 11월 12일 즉시 사임하고 콜레트 크레스 CFO가 임시 CEO를 맡았으나, 이사회가 11월 23일 만장일치로 황을 복귀시켰다. 황이 외국 국적자들과의 복수 관계를 공개한 것이 발단으로, 뉴욕주 법무장관이 엔비디아가 이를 언제 알았는지 조사 중이며 12월 17일에도 리더십에 대한 문제 제기가 이어졌다. 시가총액 최상위 AI 종목의 지배구조 리스크라 지수 전체에 영향.",
+    "desc_en": "CEO Jensen Huang resigned effective immediately on Nov 12 and CFO Colette Kress served as interim chief, but the board voted unanimously to reinstate Huang on Nov 23. The episode followed Huang’s disclosure of multiple relationships with foreign nationals; New York’s attorney general is investigating what Nvidia knew and when, and scrutiny of his leadership continued into mid-December. As a governance risk at the largest AI name, it carries index-level consequences.",
+    "mechanisms": [
+      "최대 시총 종목의 지배구조 불안 → 지수 전체 변동성 확대",
+      "당국 조사 장기화 → AI 섹터 밸류에이션에 할인 요인",
+      "경영 공백 우려 → 로드맵·공급 계약 신뢰도 흔들림",
+      "SK하이닉스·삼성전자 등 HBM 공급망으로 코스피 파급"
+    ],
+    "mechanisms_en": [
+      "Governance instability at the biggest market-cap name → index-wide volatility",
+      "A drawn-out probe applies a discount to AI sector valuations",
+      "Leadership uncertainty shakes confidence in roadmaps and supply contracts",
+      "Spills into KOSPI through the HBM supply chain (SK Hynix, Samsung)"
+    ],
+    "impacts": [
+      {
+        "label": "엔비디아",
+        "label_en": "Nvidia",
+        "type": "neg"
+      },
+      {
+        "label": "AI주",
+        "label_en": "AI stocks",
+        "type": "neg"
+      },
+      {
+        "label": "나스닥",
+        "label_en": "Nasdaq",
+        "type": "neg"
+      },
+      {
+        "label": "SK하이닉스",
+        "label_en": "SK Hynix",
+        "type": "neg"
+      }
+    ],
+    "relatedSearch": "엔비디아 젠슨 황 CEO",
+    "updated": "2026-12-19"
+  },
+  {
     "id": "us-midterms",
     "name": "미국 중간선거 — 민주당 양원 장악",
     "name_en": "US Midterms — Democrats Sweep Both Chambers",
@@ -65,8 +121,8 @@
     "name": "이란 전쟁 · 호르무즈 해협 봉쇄",
     "name_en": "Iran War & Strait of Hormuz Closure",
     "category": "geo",
-    "date": "유가 고점 대비 22% 급락 · 긴장 완화 기대",
-    "date_en": "Oil down 22% from peak · de-escalation hopes",
+    "date": "유조선 공격 재발 · 유가 $86~90",
+    "date_en": "Tanker attacks resume · Brent $86–90",
     "targetDate": null,
     "dateConfirmed": false,
     "status": "ongoing",
@@ -77,8 +133,8 @@
     "scaleLabel_en": "Mega",
     "magnitude": 96,
     "magnitude_kr": 91,
-    "desc": "브렌트유가 10월 30일 $118(6개월 최고) 고점을 찍은 뒤 11월 10일 $90~94까지 약 22% 급락, 8월 이후 처음으로 $90선을 밑돌기도 했다. 트럼프 대통령이 9개월째 이어진 이란과의 충돌이 사실상 끝나간다는 취지로 발언한 영향. 호르무즈 원유 통항은 대부분 회복됐고 LNG 통항은 전쟁 발발 이후 최대치. 다만 미국의 해상 봉쇄는 유지 중이고, 이란이 요구를 완화했다는 보도는 카타르 측이 부인해 확정된 합의는 없다.",
-    "desc_en": "Brent peaked at $118 on Oct 30 — a six-month high — then fell about 22% to $90–94 by Nov 10, briefly dropping below $90 for the first time since August, after Trump suggested the nine-month conflict with Iran was effectively winding down. Crude flows through Hormuz have largely recovered and LNG transits hit their highest since the war began. But the US naval blockade remains, and a report that Iran softened its demands was denied by Qatari officials, so no deal is confirmed.",
+    "desc": "브렌트유는 12월 중순 $86~90 선으로, 10월 말 $118 고점에서 크게 내렸지만 전쟁 전 $70대보다는 여전히 높다. 최근 호르무즈에서 유조선 공격이 다시 발생했고 이란 혁명수비대가 해협 관리의 '새로운 국면'을 선언하면서 공급 우려가 재점화됐다. 골드만삭스는 12월 브렌트 전망을 $90에서 $105로 상향. 다만 해협의 실제 통항 수준은 출처마다 엇갈려 확인이 필요하다.",
+    "desc_en": "Brent traded around $86–90 in mid-December, far below the $118 peak of late October but still above the roughly $70 level before the war. Fresh tanker attacks in Hormuz and an Iranian Revolutionary Guard declaration of a \"new phase\" of control over the strait have revived supply fears, and Goldman Sachs lifted its December Brent forecast from $90 to $105. Reports conflict on how much traffic is actually moving through the strait.",
     "mechanisms": [
       "호르무즈 봉쇄 → 원유·LNG 공급 차질 → 유가 급등 → 전 세계 물가 재점화",
       "에너지 수입 의존도 높은 한국·일본 무역수지 악화 → 원화 약세",
@@ -126,27 +182,27 @@
       }
     ],
     "relatedSearch": "이란 전쟁 호르무즈 유가",
-    "updated": "2026-11-10"
+    "updated": "2026-12-19"
   },
   {
     "id": "fed-meeting",
     "name": "FOMC 금리 결정",
     "name_en": "FOMC Rate Decision",
     "category": "policy",
-    "date": "2026년 11월 23일",
-    "date_en": "November 23, 2026",
-    "targetDate": "2026-12-09",
-    "dateConfirmed": true,
-    "status": "upcoming",
-    "statusLabel": "🟠 예정",
-    "statusLabel_en": "🟠 Scheduled",
+    "date": "12/9 인상 완료 · 다음 회의 2027년 1월 말",
+    "date_en": "Hiked Dec 9 · next meeting late Jan 2027",
+    "targetDate": null,
+    "dateConfirmed": false,
+    "status": "watch",
+    "statusLabel": "📡 모니터링",
+    "statusLabel_en": "📡 Monitoring",
     "scale": "mega",
     "scaleLabel": "초대형",
     "scaleLabel_en": "Mega",
     "magnitude": 88,
     "magnitude_kr": 79,
-    "desc": "FOMC는 10월 27-28일 회의에서 기준금리를 3.75~4.00%로 동결했으며, 2명의 위원은 0.25%p 인상을 주장했다. 11월 10일 발표된 10월 핵심 소비자물가지수(CPI)는 0.3% 상승하여 시장 예상치를 상회했고, 12월 8-9일 FOMC 회의에서 0.25%p 금리 인상 가능성은 90% 이상으로 점쳐지고 있다.",
-    "desc_en": "The FOMC held the federal funds rate steady at 3.75-4.00% at its October 27-28 meeting, with two members dissenting in favor of a 0.25%p hike. The October core Consumer Price Index (CPI), released on November 10, rose 0.3%, exceeding market forecasts. Consequently, market expectations for a 0.25%p rate hike at the December 8-9 FOMC meeting are currently over 90%.",
+    "desc": "12월 8~9일 회의에서 만장일치(12-0)로 25bp 추가 인상해 4.00~4.25%(12/10 발효) — 9월에 이은 2026년 두 번째 인상이다. 점도표 중간값은 2027년 말 4.6%로, 내년에도 두 차례가량 추가 인상을 시사한다. 실효 연방기금금리는 12/10 기준 4.14%.",
+    "desc_en": "The Dec 8–9 meeting delivered a unanimous 12-0 hike of 25bp to 4.00–4.25%, effective Dec 10 — the second increase of 2026 after September. The dot plot’s 2027 year-end median of 4.6% implies roughly two more hikes next year. The effective fed funds rate stood at 4.14% on Dec 10.",
     "mechanisms": [
       "금리 동결 장기화 → 성장주 밸류에이션 재조정 → 나스닥 하락",
       "예상보다 매파적 발언(hawkish) → 달러 강세 → 신흥국·코스피 자금 유출",
@@ -187,27 +243,27 @@
       }
     ],
     "relatedSearch": "FOMC 금리 Powell",
-    "updated": "2026-11-23"
+    "updated": "2026-12-19"
   },
   {
     "id": "japan-rate",
     "name": "일본은행(BOJ) 금리 결정",
     "name_en": "Bank of Japan (BOJ) Rate Decision",
     "category": "policy",
-    "date": "다음 회의 2026년 12월 중순",
-    "date_en": "Next meeting mid-December 2026",
-    "targetDate": "2026-12-18",
-    "dateConfirmed": true,
-    "status": "upcoming",
-    "statusLabel": "🟠 예정",
-    "statusLabel_en": "🟠 Scheduled",
+    "date": "12/18 인상 완료 · 1월 연속 인상엔 신중",
+    "date_en": "Hiked Dec 18 · cautious on back-to-back in Jan",
+    "targetDate": null,
+    "dateConfirmed": false,
+    "status": "watch",
+    "statusLabel": "📡 모니터링",
+    "statusLabel_en": "📡 Monitoring",
     "scale": "high",
     "scaleLabel": "대형",
     "scaleLabel_en": "Large",
     "magnitude": 84,
     "magnitude_kr": 80,
-    "desc": "일본은행이 11월 10일 공개한 10월 금융정책결정회의 '의견 요약'에 따르면, 다수의 정책위원들이 조기 금리 인상 필요성을 제기하며 12월 인상 가능성을 시사했다. 또한 10월 기업물가지수는 전년 동월 대비 7.1% 상승하여 시장 전망치를 상회하며 12월 추가 금리 인상에 대한 기대를 더욱 높였다.",
-    "desc_en": "According to the Bank of Japan's 'Summary of Opinions' from the October Monetary Policy Meeting, released on November 10, many policy board members highlighted the necessity for a near-term interest rate hike, signaling a high possibility of a December increase. Additionally, Japan's Corporate Goods Price Index for October rose 7.1% year-on-year, surpassing market expectations and further strengthening anticipation for another rate hike in December.",
+    "desc": "12월 18일 금리를 1.25%→1.50%로 인상, 1995년 4월 이후 최고 수준. 표결은 7-2로 아사다·사토 위원이 반대했다. 회의 전 달러/엔이 160을 넘기며 개입 경계가 높아졌으나 발표 후 엔화가 0.4% 올라 160.92를 기록. 로이터는 BOJ가 1월 연속 인상에는 신중하며, 170엔선이 연속 인상을 부를 임계치로 거론된다고 전했다.",
+    "desc_en": "The BOJ raised its policy rate from 1.25% to 1.50% on Dec 18, the highest since April 1995, on a 7-2 vote with Asada and Sato dissenting. The dollar had pushed above 160 yen before the meeting, stoking intervention talk; afterwards the yen firmed 0.4% to 160.92. Reuters reports the BOJ is reluctant to move again in January, with 170 per dollar flagged as the threshold that could force back-to-back hikes.",
     "mechanisms": [
       "엔화 강세 → 엔 캐리 트레이드 청산 → 전 세계 위험자산 동시 매도",
       "일본 국채 수익률 상승 → 글로벌 채권 수익률 동반 상승",
@@ -248,26 +304,26 @@
       }
     ],
     "relatedSearch": "BOJ 일본 금리 엔 캐리",
-    "updated": "2026-11-16"
+    "updated": "2026-12-19"
   },
   {
     "id": "nvidia-earnings",
     "name": "엔비디아 실적 발표 (Q3 FY2027)",
     "name_en": "Nvidia Earnings (Q3 FY2027)",
     "category": "tech",
-    "date": "2026년 11월 17일",
-    "date_en": "November 17, 2026",
+    "date": "11/17 Q3 발표 완료 · 다음 실적 2027년 2월경",
+    "date_en": "Q3 reported Nov 17 · next results ~Feb 2027",
     "targetDate": null,
     "status": "completed",
-    "statusLabel": "🟢 완료",
-    "statusLabel_en": "🟢 Completed",
+    "statusLabel": "🟢 발표 완료",
+    "statusLabel_en": "🟢 Reported",
     "scale": "high",
     "scaleLabel": "대형",
     "scaleLabel_en": "Large",
     "magnitude": 54,
     "magnitude_kr": 64,
-    "desc": "엔비디아는 2026년 11월 17일(미국 시간) 2027 회계연도 3분기 실적을 발표했으며, 매출 1,158억 달러와 주당순이익(GAAP) 2.70달러를 기록하여 시장 예상치를 상회했습니다. 이사회는 Jensen Huang의 CEO 사임을 수락하고 Colette Kress CFO가 임시 CEO를 맡았으며, 4분기 매출은 1,300억 달러(±3%)로 전망했습니다.",
-    "desc_en": "NVIDIA announced its Q3 FY2027 earnings on November 17, 2026 (US time), reporting revenue of $115.8 billion and GAAP diluted EPS of $2.70, exceeding market expectations. The board accepted Jensen Huang's resignation as CEO, with CFO Colette Kress serving as interim CEO, and forecast Q4 revenue of $130 billion (±3%).",
+    "desc": "11월 17일 Q3 FY2027 실적에서 매출 $1,158억(+103%, 예상 $1,087억)·조정 EPS $2.68(예상 $2.47)로 컨센서스를 상회했다. 데이터센터는 베라 루빈 아키텍처 램프로 $1,076억(+110%). 4분기 가이던스는 약 $1,300억을 제시했고 자사주 매입 한도를 $1,500억 추가했다. 그럼에도 다음 날 주가는 4%대 하락해 기대치가 이미 높았음을 보여줬다.",
+    "desc_en": "Q3 FY2027 results on Nov 17 beat consensus: revenue $115.8B (+103%, vs $108.7B est.) and adjusted EPS $2.68 (vs $2.47). Data center revenue hit $107.6B (+110%) on the Vera Rubin ramp. Q4 guidance came in around $130B and the board added $150B to the buyback authorization. Even so the stock fell about 4% the next day, a sign expectations were already stretched.",
     "mechanisms": [
       "어닝 서프라이즈 → AI 버블 우려 완화 → 테크 섹터 전반 반등",
       "데이터센터 +117% → HBM 공급사 SK하이닉스·삼성전자 수혜 기대",
@@ -308,7 +364,7 @@
       }
     ],
     "relatedSearch": "엔비디아 실적 earnings",
-    "updated": "2026-11-23",
+    "updated": "2026-12-19",
     "dateConfirmed": false
   },
   {
@@ -506,8 +562,8 @@
     "name": "중국-대만 긴장 고조",
     "name_en": "China-Taiwan Tensions",
     "category": "geo",
-    "date": "상시 모니터링",
-    "date_en": "Ongoing watch",
+    "date": "무기 패키지 동결 지속 · 상시 모니터링",
+    "date_en": "Arms package still frozen · ongoing watch",
     "targetDate": null,
     "status": "watch",
     "statusLabel": "📡 모니터링",
@@ -517,8 +573,8 @@
     "scaleLabel_en": "Mega",
     "magnitude": 94,
     "magnitude_kr": 85,
-    "desc": "10월 12일, 중국은 대만 독립 운동을 지지한다는 이유로 파라과이와 벨리즈 관리들에게 제재를 부과했습니다. 10월 18일, 미 육군은 중국의 위협에 대응하고 대만을 지원하기 위한 인도-태평양 새 전략을 공개했습니다. 또한, 중국은 대만 국경절 연설 이후 10월 17일까지 대만 인근에서 실사격 훈련을 포함한 군사 활동을 강화했습니다.",
-    "desc_en": "On October 12, China imposed sanctions on Paraguayan and Belizean officials, accusing them of supporting Taiwan's independence movement. On October 18, the US Army unveiled a new Indo-Pacific strategy to counter China's military threat and support Taiwan. China also intensified military activities, including live-fire drills until October 17, following Taiwan's National Day speech.",
+    "desc": "의회가 1월 승인한 $140억 대만 무기 패키지는 트럼프 대통령이 5월 베이징 정상회담 이후 보류한 상태 그대로다. 본인은 이를 \"꽤 좋은 협상 카드\"라고 표현했고, 마이애미 G20 미중 회담에서도 결론이 나지 않았다. 의회는 적격 무기 판매의 통보 기간을 30일에서 15일로 줄이는 PORCUPINE 법을 통과시켰으나 행정부에 승인을 강제하지는 못한다. 한편 대만은 지연됐던 F-16V 블록 70 3대를 추가 인도받았고, 미국산 무기 인도 적체는 약 $300억 규모다.",
+    "desc_en": "The $14B Taiwan arms package Congress approved in January remains frozen, held back by Trump since the May Beijing summit; he has called it \"a very good negotiating chip.\" It went unresolved again at the Trump–Xi meeting around the G20 in Miami. Congress passed the PORCUPINE Act, cutting notification periods for qualifying sales from 30 to 15 days, though it cannot compel approval. Taiwan took delivery of three more delayed F-16V Block 70 jets, with the US arms backlog running near $30B.",
     "mechanisms": [
       "TSMC 생산 차질 우려 → 애플·엔비디아·AMD 등 전 테크주 급락",
       "삼성전자·SK하이닉스 반사이익 기대 vs. 지정학 공포 심리 충돌",
@@ -564,27 +620,27 @@
       }
     ],
     "relatedSearch": "대만 중국 긴장",
-    "updated": "2026-10-19",
+    "updated": "2026-12-19",
     "dateConfirmed": false
   },
   {
     "id": "openai-ipo",
-    "name": "OpenAI IPO / 대형 AI 상장",
-    "name_en": "OpenAI IPO / Major AI Listing",
+    "name": "Anthropic 상장 완료 / OpenAI IPO",
+    "name_en": "Anthropic Listed / OpenAI IPO",
     "category": "ipo",
-    "date": "2026년 11월 19일",
-    "date_en": "November 19, 2026",
-    "targetDate": null,
+    "date": "11/19 나스닥 상장(ANT) · 공모가 $83",
+    "date_en": "Listed Nov 19 on Nasdaq (ANT) · IPO price $83",
+    "targetDate": "2026-11-19",
     "status": "completed",
-    "statusLabel": "🟢 완료",
-    "statusLabel_en": "🟢 Completed",
+    "statusLabel": "🟢 상장 완료",
+    "statusLabel_en": "🟢 Listed",
     "scale": "mega",
     "scaleLabel": "초대형",
     "scaleLabel_en": "Mega",
     "magnitude": 62,
     "magnitude_kr": 45,
-    "desc": "앤트로픽은 2026년 11월 18일 주당 83.00달러로 IPO 가격을 확정하고, 다음 날인 11월 19일부터 나스닥 글로벌 셀렉트 마켓에서 티커 'ANT'로 거래를 시작했습니다. 이는 예상 범위(70~78달러)를 상회하는 가격으로, 상장 첫날 약 1.3조 달러의 시가총액을 기록하며 성공적으로 거래를 마쳤습니다. 또한, 골드만삭스, 모건스탠리가 주관사를 맡았으며, AMD, 구글 등 주요 기술 기업에 260억 달러 규모의 Class N 보통주 사모 발행도 완료했습니다.",
-    "desc_en": "Anthropic priced its IPO at $83.00 per share on November 18, 2026, and began trading on the Nasdaq Global Select Market under the ticker 'ANT' on November 19. This was above the expected range of $70-$78, with the company closing its first day of trading successfully with a market capitalization of approximately $1.3 trillion. Goldman Sachs and Morgan Stanley acted as lead underwriters, and a $26 billion private placement of Class N common stock to major tech companies including AMD and Google was also completed.",
+    "desc": "Anthropic이 11월 19일 나스닥에 티커 ANT로 상장했다. 공모가는 희망범위($70~78)를 웃도는 $83에 결정됐고, 첫날 $111.50에 개장해 34% 급등했으나 종가는 $97.17(+17%)로 밀렸다. 11월 24일에는 $81.91로 공모가를 밑돌며 과열이 식었다. 조달 규모는 약 9억 8천만 주·$813억 선으로 전해진다. OpenAI는 2027년 상장을 목표로 대기 중.",
+    "desc_en": "Anthropic listed on Nasdaq under ANT on Nov 19, pricing at $83 — above the $70–78 range. It opened at $111.50, up 34%, but closed the first day at $97.17 (+17%), and by Nov 24 had slipped to $81.91, below the IPO price. Reported deal size is roughly 980 million shares for about $81.3B. OpenAI is still targeting 2027.",
     "mechanisms": [
       "AI 섹터 밸류에이션 재조정 → 기존 AI주(MS·Google·Meta) 상대적 약세",
       "IPO 청약 자금 이동 → 성장주 전반 단기 유동성 감소",
@@ -618,7 +674,7 @@
       }
     ],
     "relatedSearch": "OpenAI IPO",
-    "updated": "2026-11-23",
+    "updated": "2026-12-19",
     "dateConfirmed": false
   },
   {
@@ -626,12 +682,12 @@
     "name": "SpaceX ($SPCX) 나스닥 상장 완료",
     "name_en": "SpaceX ($SPCX) Listed on Nasdaq",
     "category": "ipo",
-    "date": "2026년 12월 8일 락업 전면 해제",
-    "date_en": "Full lock-up release on December 8, 2026",
-    "targetDate": "2026-12-08",
-    "status": "upcoming",
-    "statusLabel": "🟠 예정",
-    "statusLabel_en": "🟠 Scheduled",
+    "date": "6/12 상장 · 12/8 락업 해제 경과",
+    "date_en": "Listed Jun 12 · Dec 8 lockup expiry passed",
+    "targetDate": null,
+    "status": "watch",
+    "statusLabel": "📡 모니터링",
+    "statusLabel_en": "📡 Monitoring",
     "scale": "mega",
     "scaleLabel": "초대형",
     "scaleLabel_en": "Mega",
@@ -687,6 +743,6 @@
     ],
     "relatedSearch": "SpaceX IPO 상장",
     "updated": "2026-11-16",
-    "dateConfirmed": true
+    "dateConfirmed": false
   }
 ]
