@@ -350,9 +350,10 @@ app.post('/api/event-refresh', async (req, res) => {
 - 회의·발표가 이미 끝났으면 결과를 쓰고, 다음 일정이 있으면 date와 targetDate를 다음 일정으로 갱신하라.
 - status: ongoing(진행 중) | upcoming(확정된 예정일 있음) | watch(상시 감시) | completed(종료).
 - targetDate는 확정된 예정일이 있을 때만 YYYY-MM-DD, 없으면 null.
+- occurredAt은 이 이벤트의 가장 최근 핵심 사건(결정·발표·발생)이 일어난 날 YYYY-MM-DD. 모르면 null.
 
 응답 형식 (JSON만, 마크다운 없이):
-{"changed":true,"desc":"한국어 2~3문장","desc_en":"English 2-3 sentences","date":"날짜 표기","date_en":"date label","status":"ongoing|upcoming|watch|completed","targetDate":"YYYY-MM-DD 또는 null"}`;
+{"changed":true,"desc":"한국어 2~3문장","desc_en":"English 2-3 sentences","date":"날짜 표기","date_en":"date label","status":"ongoing|upcoming|watch|completed","targetDate":"YYYY-MM-DD 또는 null","occurredAt":"YYYY-MM-DD 또는 null"}`;
 
   // 구글 검색 그라운딩으로 1차 시도, 실패(특히 429 할당량 초과) 시
   // 사이트가 이미 수집한 뉴스를 근거로 재시도한다 — 검색 없이도 봇이 멈추지 않게.

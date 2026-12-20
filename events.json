@@ -53,7 +53,8 @@
       }
     ],
     "relatedSearch": "엔비디아 젠슨 황 CEO",
-    "updated": "2026-12-19"
+    "updated": "2026-12-19",
+    "occurredAt": "2026-11-12"
   },
   {
     "id": "us-midterms",
@@ -114,7 +115,8 @@
       }
     ],
     "relatedSearch": "미국 중간선거 증시",
-    "updated": "2026-11-23"
+    "updated": "2026-11-23",
+    "occurredAt": "2026-11-03"
   },
   {
     "id": "iran-war",
@@ -182,7 +184,8 @@
       }
     ],
     "relatedSearch": "이란 전쟁 호르무즈 유가",
-    "updated": "2026-12-19"
+    "updated": "2026-12-19",
+    "occurredAt": "2026-03-04"
   },
   {
     "id": "fed-meeting",
@@ -243,7 +246,8 @@
       }
     ],
     "relatedSearch": "FOMC 금리 Powell",
-    "updated": "2026-12-19"
+    "updated": "2026-12-19",
+    "occurredAt": "2026-12-09"
   },
   {
     "id": "japan-rate",
@@ -304,7 +308,8 @@
       }
     ],
     "relatedSearch": "BOJ 일본 금리 엔 캐리",
-    "updated": "2026-12-19"
+    "updated": "2026-12-19",
+    "occurredAt": "2026-12-18"
   },
   {
     "id": "nvidia-earnings",
@@ -365,7 +370,8 @@
     ],
     "relatedSearch": "엔비디아 실적 earnings",
     "updated": "2026-12-19",
-    "dateConfirmed": false
+    "dateConfirmed": false,
+    "occurredAt": "2026-11-17"
   },
   {
     "id": "nps-rebalancing",
@@ -426,7 +432,8 @@
     ],
     "relatedSearch": "국민연금 리밸런싱 코스피",
     "updated": "2026-11-09",
-    "dateConfirmed": false
+    "dateConfirmed": false,
+    "occurredAt": "2026-07-01"
   },
   {
     "id": "trump-tariff",
@@ -494,7 +501,8 @@
     ],
     "relatedSearch": "관세 무역전쟁",
     "updated": "2026-11-10",
-    "dateConfirmed": false
+    "dateConfirmed": false,
+    "occurredAt": "2026-07-24"
   },
   {
     "id": "us-debt-ceiling",
@@ -555,7 +563,8 @@
     ],
     "relatedSearch": "미국 부채한도 debt ceiling",
     "updated": "2026-11-02",
-    "dateConfirmed": false
+    "dateConfirmed": false,
+    "occurredAt": "2026-10-01"
   },
   {
     "id": "china-taiwan",
@@ -621,7 +630,8 @@
     ],
     "relatedSearch": "대만 중국 긴장",
     "updated": "2026-12-19",
-    "dateConfirmed": false
+    "dateConfirmed": false,
+    "occurredAt": "2026-06-01"
   },
   {
     "id": "openai-ipo",
@@ -675,7 +685,8 @@
     ],
     "relatedSearch": "OpenAI IPO",
     "updated": "2026-12-19",
-    "dateConfirmed": false
+    "dateConfirmed": false,
+    "occurredAt": "2026-11-19"
   },
   {
     "id": "spacex-ipo",
@@ -743,6 +754,7 @@
     ],
     "relatedSearch": "SpaceX IPO 상장",
     "updated": "2026-11-16",
-    "dateConfirmed": false
+    "dateConfirmed": false,
+    "occurredAt": "2026-06-12"
   }
 ]

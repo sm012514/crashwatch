@@ -13,7 +13,7 @@ const TRANSLATIONS = {
     filter_high: '고위험', filter_medium: '중위험', filter_macro: '거시경제',
     filter_trade: '무역/관세', filter_geo: '지정학', filter_fed: '중앙은행', filter_ai: 'AI', filter_space: '항공우주',
     event_ipo: 'IPO/상장', event_policy: '정책', event_tech: '테크',
-    event_sort_label: '정렬:', sort_recent: '최신순', sort_impact: '중요도순',
+    event_sort_label: '정렬:', sort_occurred: '발생일순', sort_impact: '중요도순',
     sort_korea: '한국 영향순',
     sidebar_causes: '🎯 추정 급락 원인 TOP 5', sidebar_keywords: '🔑 주요 키워드',
     sidebar_sources: '📡 뉴스 소스 상태',
@@ -58,7 +58,7 @@ const TRANSLATIONS = {
     filter_high: 'High Risk', filter_medium: 'Medium Risk', filter_macro: 'Macro',
     filter_trade: 'Trade/Tariff', filter_geo: 'Geopolitics', filter_fed: 'Central Bank', filter_ai: 'AI', filter_space: 'Space',
     event_ipo: 'IPO/Listing', event_policy: 'Policy', event_tech: 'Tech',
-    event_sort_label: 'Sort:', sort_recent: 'Latest', sort_impact: 'Impact',
+    event_sort_label: 'Sort:', sort_occurred: 'Newest', sort_impact: 'Impact',
     sort_korea: 'Korea impact',
     sidebar_causes: '🎯 Est. Market Drop Causes', sidebar_keywords: '🔑 Key Keywords',
     sidebar_sources: '📡 News Source Status',
@@ -1248,7 +1248,7 @@ let MAJOR_EVENTS = [
 ];
 
 let activeEventFilter = 'all';
-let activeEventSort = 'recent';
+let activeEventSort = 'occurred';
 
 // 이벤트 데이터를 서버에서 로드 (events.json 한 곳만 고치면 사이트·앱 동시 반영)
 async function loadEvents() {
@@ -1278,13 +1278,15 @@ function sortEvents(key, btn) {
 
 // 끝난 이벤트는 어떤 정렬에서도 맨 아래 — 이미 지나간 일은 행동할 게 없으므로
 function compareEvents(a, b, key) {
+  if (key === 'occurred') {
+    const ad = a.occurredAt || a.updated || '';
+    const bd = b.occurredAt || b.updated || '';
+    return bd.localeCompare(ad) || (b.magnitude - a.magnitude);
+  }
   const ac = a.status === 'completed', bc = b.status === 'completed';
   if (ac !== bc) return ac ? 1 : -1;
-
-  if (key === 'impact') return b.magnitude - a.magnitude || b.magnitude_kr - a.magnitude_kr;
-  if (key === 'korea')  return (b.magnitude_kr ?? b.magnitude) - (a.magnitude_kr ?? a.magnitude) || b.magnitude - a.magnitude;
-  // recent (기본): 최근 갱신순
-  return (new Date(b.updated || 0) - new Date(a.updated || 0)) || (b.magnitude - a.magnitude);
+  if (key === 'korea') return (b.magnitude_kr ?? b.magnitude) - (a.magnitude_kr ?? a.magnitude) || b.magnitude - a.magnitude;
+  return b.magnitude - a.magnitude || (b.magnitude_kr ?? 0) - (a.magnitude_kr ?? 0);
 }
 
 function calcDday(targetDate) {
@@ -2101,9 +2103,7 @@ loadMarketData();
 setInterval(loadAllNews, 5 * 60 * 1000);
 setInterval(loadMarketData, 60 * 1000);
 
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/service-worker.js');
-}
+// 서비스워커 등록은 index.html에서 한다
 
 
 // ── SpaceX IPO 카운트다운 (예상: 2026년 말 기준)

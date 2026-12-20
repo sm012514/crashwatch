@@ -1427,7 +1427,7 @@
 
     <div class="event-sort-bar">
       <span class="filter-label" data-i18n="event_sort_label">정렬:</span>
-      <button class="filter-btn active" onclick="sortEvents('recent', this)" data-i18n="sort_recent">최신순</button>
+      <button class="filter-btn active" onclick="sortEvents('occurred', this)" data-i18n="sort_occurred">발생일순</button>
       <button class="filter-btn" onclick="sortEvents('impact', this)" data-i18n="sort_impact">중요도순</button>
       <button class="filter-btn" onclick="sortEvents('korea', this)" data-i18n="sort_korea">한국 영향순</button>
     </div>
@@ -1548,6 +1548,21 @@
   <p id="footerLinks" style="font-size:0.72rem; color: #6b5ca5; margin-top: 12px;"></p>
 </footer>
 
-<script src="/app.js?v=1"></script>
+<script src="/app.js?v=3"></script>
+<script>
+// 서비스워커 등록은 HTML에 둔다: HTML은 항상 네트워크에서 받으므로,
+// 옛 app.js에 갇힌 브라우저도 여기서 새 워커를 받고 스스로 풀려난다.
+if ('serviceWorker' in navigator) {
+  const hadController = !!navigator.serviceWorker.controller;
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    // 새 워커가 넘겨받았을 때 딱 한 번만 새로고침 (첫 방문 땐 생략)
+    if (!hadController || reloaded) return;
+    reloaded = true;
+    location.reload();
+  });
+  navigator.serviceWorker.register('/service-worker.js');
+}
+</script>
 </body>
 </html>

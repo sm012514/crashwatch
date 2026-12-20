@@ -17,7 +17,7 @@ const EVENTS_PATH = path.join(__dirname, '..', 'events.json');
 const API_BASE = process.env.API_BASE || 'https://www.ddumarketnews.co.kr';
 
 // 봇이 수정 가능한 필드
-const MUTABLE = ['desc', 'desc_en', 'date', 'date_en', 'status', 'targetDate'];
+const MUTABLE = ['desc', 'desc_en', 'date', 'date_en', 'status', 'targetDate', 'occurredAt'];
 const VALID_STATUS = ['ongoing', 'upcoming', 'watch', 'completed'];
 const STATUS_LABEL = {
   ongoing:   ['🔴 진행 중',  '🔴 Ongoing'],
@@ -66,6 +66,10 @@ function reject(u, event) {
   if (u.targetDate != null && !/^\d{4}-\d{2}-\d{2}$/.test(u.targetDate)) return 'targetDate 형식 이상';
   // 예정 상태인데 목표일이 과거면 신뢰 불가
   if (u.status === 'upcoming' && u.targetDate && u.targetDate < todayKST()) return '예정인데 목표일이 과거';
+  // 발생일은 선택 항목: 형식이 맞고 미래가 아닐 때만 받는다
+  if (u.occurredAt != null && (!/^\d{4}-\d{2}-\d{2}$/.test(u.occurredAt) || u.occurredAt > todayKST())) {
+    delete u.occurredAt;
+  }
   // 설명이 사실상 동일하면 변경으로 치지 않음
   if (u.desc.trim() === (event.desc || '').trim()) return 'desc 동일';
   return null;
