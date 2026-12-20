@@ -13,6 +13,8 @@ const TRANSLATIONS = {
     filter_high: '고위험', filter_medium: '중위험', filter_macro: '거시경제',
     filter_trade: '무역/관세', filter_geo: '지정학', filter_fed: '중앙은행', filter_ai: 'AI', filter_space: '항공우주',
     event_ipo: 'IPO/상장', event_policy: '정책', event_tech: '테크',
+    event_sort_label: '정렬:', sort_recent: '최신순', sort_impact: '중요도순',
+    sort_korea: '한국 영향순',
     sidebar_causes: '🎯 추정 급락 원인 TOP 5', sidebar_keywords: '🔑 주요 키워드',
     sidebar_sources: '📡 뉴스 소스 상태',
     search_placeholder: '키워드로 뉴스 검색... (예: 금리, 관세, 전쟁, Fed)',
@@ -56,6 +58,8 @@ const TRANSLATIONS = {
     filter_high: 'High Risk', filter_medium: 'Medium Risk', filter_macro: 'Macro',
     filter_trade: 'Trade/Tariff', filter_geo: 'Geopolitics', filter_fed: 'Central Bank', filter_ai: 'AI', filter_space: 'Space',
     event_ipo: 'IPO/Listing', event_policy: 'Policy', event_tech: 'Tech',
+    event_sort_label: 'Sort:', sort_recent: 'Latest', sort_impact: 'Impact',
+    sort_korea: 'Korea impact',
     sidebar_causes: '🎯 Est. Market Drop Causes', sidebar_keywords: '🔑 Key Keywords',
     sidebar_sources: '📡 News Source Status',
     search_placeholder: 'Search news... (e.g. rate, tariff, war, Fed)',
@@ -1244,6 +1248,7 @@ let MAJOR_EVENTS = [
 ];
 
 let activeEventFilter = 'all';
+let activeEventSort = 'recent';
 
 // 이벤트 데이터를 서버에서 로드 (events.json 한 곳만 고치면 사이트·앱 동시 반영)
 async function loadEvents() {
@@ -1264,6 +1269,24 @@ function filterEvents(cat, btn) {
   renderEvents();
 }
 
+function sortEvents(key, btn) {
+  activeEventSort = key;
+  document.querySelectorAll('.event-sort-bar .filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderEvents();
+}
+
+// 끝난 이벤트는 어떤 정렬에서도 맨 아래 — 이미 지나간 일은 행동할 게 없으므로
+function compareEvents(a, b, key) {
+  const ac = a.status === 'completed', bc = b.status === 'completed';
+  if (ac !== bc) return ac ? 1 : -1;
+
+  if (key === 'impact') return b.magnitude - a.magnitude || b.magnitude_kr - a.magnitude_kr;
+  if (key === 'korea')  return (b.magnitude_kr ?? b.magnitude) - (a.magnitude_kr ?? a.magnitude) || b.magnitude - a.magnitude;
+  // recent (기본): 최근 갱신순
+  return (new Date(b.updated || 0) - new Date(a.updated || 0)) || (b.magnitude - a.magnitude);
+}
+
 function calcDday(targetDate) {
   if (!targetDate) return null;
   const today = new Date(); today.setHours(0,0,0,0);
@@ -1277,14 +1300,7 @@ function renderEvents() {
     ? MAJOR_EVENTS
     : MAJOR_EVENTS.filter(e => e.category === activeEventFilter);
 
-  // 최신 소식(updated) 순 — 완료 이벤트는 맨 아래
-  events = [...events].sort((a, b) => {
-    const ac = a.status === 'completed', bc = b.status === 'completed';
-    if (ac !== bc) return ac ? 1 : -1;
-    const ud = new Date(b.updated || 0) - new Date(a.updated || 0);
-    if (ud !== 0) return ud;
-    return b.magnitude - a.magnitude;
-  });
+  events = [...events].sort((a, b) => compareEvents(a, b, activeEventSort));
 
   document.getElementById('eventList').innerHTML = events.map(e => {
     const mechs = isEn ? (e.mechanisms_en || e.mechanisms) : e.mechanisms;

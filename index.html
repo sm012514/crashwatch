@@ -855,12 +855,14 @@
     .magnitude-val { font-size: 0.7rem; color: var(--accent); font-weight: 700; min-width: 28px; text-align: right; }
     .magnitude-val.kr { color: #3bf5a0; }
 
-    .event-filter-bar {
+    .event-filter-bar, .event-sort-bar {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
+      align-items: center;
       margin-bottom: 16px;
     }
+    .event-filter-bar { margin-bottom: 8px; }
 
     /* LEGEND */
     .legend-box {
@@ -1421,6 +1423,13 @@
       <button class="filter-btn" onclick="filterEvents('macro', this)" data-i18n="filter_macro">거시경제</button>
       <button class="filter-btn" onclick="filterEvents('geo', this)" data-i18n="filter_geo">지정학</button>
       <button class="filter-btn" onclick="filterEvents('tech', this)" data-i18n="event_tech">테크</button>
+    </div>
+
+    <div class="event-sort-bar">
+      <span class="filter-label" data-i18n="event_sort_label">정렬:</span>
+      <button class="filter-btn active" onclick="sortEvents('recent', this)" data-i18n="sort_recent">최신순</button>
+      <button class="filter-btn" onclick="sortEvents('impact', this)" data-i18n="sort_impact">중요도순</button>
+      <button class="filter-btn" onclick="sortEvents('korea', this)" data-i18n="sort_korea">한국 영향순</button>
     </div>
 
     <div class="content-grid">
